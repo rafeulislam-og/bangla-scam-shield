@@ -1,0 +1,85 @@
+{
+  "planHash": "081e5abf75820718c9207999ce4edb0c0d966e3139c031ba64d073df01a6efd5",
+  "phase": "baseline",
+  "recordedAtUtc": "2026-12-03T17:11:04.9964888Z",
+  "retryCount": 0,
+  "resetBaseline": true,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 17154,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E bangla-scam-shield-frontend@1.0.0 test\r\n\u003E vitest run\r\n\r\n\r\n\u001B[1m\u001B[7m\u001B[36m RUN \u001B[39m\u001B[27m\u001B[22m \u001B[36mv2.1.9 \u001B[39m\u001B[90mF:/Bangla Scam Sheild/bangla-scam-shield/frontend\u001B[39m\r\n\r\n\u001B[90mstderr\u001B[2m | src/test/App.test.tsx\u001B[2m \u003E \u001B[22m\u001B[2mBangla Scam Shield Frontend\u001B[2m \u003E \u001B[22m\u001B[2mrenders brand identity, tagline, and Developed by RAFEUL in footer\r\n\u001B[22m\u001B[39m\u26A0\uFE0F React Router Future Flag Warning: React Router will begin wrapping state updates in \u0060React.startTransition\u0060 in v7. You can use the \u0060v7_startTransition\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\r\n\u26A0\uFE0F React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the \u0060v7_relativeSplatPath\u0060 future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.\r\n\r\n \u001B[32m\u2713\u001B[39m src/test/App.test.tsx \u001B[2m(\u001B[22m\u001B[2m4 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[33m 1427\u001B[2mms\u001B[22m\u001B[39m\r\n   \u001B[33m\u001B[2m\u2713\u001B[22m\u001B[39m Bangla Scam Shield Frontend\u001B[2m \u003E \u001B[22mvalidates empty message input, loads demo sample, analyzes, and clears \u001B[33m625\u001B[2mms\u001B[22m\u001B[39m\r\n   \u001B[33m\u001B[2m\u2713\u001B[22m\u001B[39m Bangla Scam Shield Frontend\u001B[2m \u003E \u001B[22mnavigates across Model Lab, How It Works, and About pages \u001B[33m368\u001B[2mms\u001B[22m\u001B[39m\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m1 passed\u001B[39m\u001B[22m\u001B[90m (1)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m4 passed\u001B[39m\u001B[22m\u001B[90m (4)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 23:10:48\r\n\u001B[2m   Duration \u001B[22m 16.09s\u001B[2m (transform 1.07s, setup 2.01s, collect 2.77s, tests 1.43s, environment 8.53s, prepare 833ms)\u001B[22m\r\n\r\n",
+        "durationMs": 23241,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 4,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "dev-server-serves-home",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\n    \u003Cmeta\n      name=\u0022description\u0022\n      content=\u0022PIXELTRACE \u2014 Local Vision Intelligence. Upload images and detect objects offline using a local Torchvision computer vision model. Developed by RAFEUL.\u0022\n    /\u003E\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/favicon.svg\u0022 /\u003E\n    \u003Ctitle\u003EPIXELTRACE \u2014 Local Vision Intelligence\u003C/title\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022 /\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin /\u003E\n    \u003Clink\n      href=\u0022https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700\u0026family=JetBrains\u002BMono:wght@400;500;600\u0026display=swap\u0022\n      rel=\u0022stylesheet\u0022\n    /\u003E\n  \u003C/head\u003E\n  \u003Cbody\u003E\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.tsx?t=1796311791985\u0022\u003E\u003C/script\u003E\n  \u003C/body\u003E\n\u003C/html\u003E\n",
+        "durationMs": 129
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "install",
+          "--no-package-lock"
+        ],
+        "cwd": "F:\\Bangla Scam Sheild\\bangla-scam-shield\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "F:\\Bangla Scam Sheild\\bangla-scam-shield\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "dev-server-serves-home",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "dev"
+        ],
+        "cwd": "F:\\Bangla Scam Sheild\\bangla-scam-shield\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}
