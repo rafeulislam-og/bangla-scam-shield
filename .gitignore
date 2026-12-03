@@ -1,0 +1,64 @@
+# ====================================================================
+# BANGLA SCAM SHIELD — .gitignore
+# Developed by RAFEUL
+# ====================================================================
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node.js & Vite frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Environment & secrets (none required by this app, kept ignored for safety)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Third-party raw & processed dataset payloads
+# Excluded by default so external datasets are downloaded directly from their
+# official licensed sources via `python -m backend.ml.datasets --download --prepare`.
+# Keep data/README.md and data/processed/dataset_summary.json tracked.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.parquet
+data/processed/*.csv
+
+# Logs & temporary user uploads
+*.log
+logs/
+tmp/
+temp/
+uploads/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Note: Required local model artifacts remain tracked for offline-ready execution:
+# - models/scam_shield_model.joblib
+# - models/model_metadata.json
+# - models/README.md

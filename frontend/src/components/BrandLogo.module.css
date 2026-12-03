@@ -1,0 +1,97 @@
+.logoRoot {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  user-select: none;
+}
+
+.shieldMark {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(255, 38, 56, 0.22));
+}
+
+.scanBeam {
+  animation: logoScan 3.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes logoScan {
+  0%, 100% {
+    transform: translateY(-6px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.titleRow {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.sm .titleRow {
+  font-size: 0.85rem;
+}
+
+.md .titleRow {
+  font-size: 0.98rem;
+}
+
+.lg .titleRow {
+  font-size: 1.24rem;
+}
+
+.dark .titleRow {
+  color: #F5F6FA;
+}
+
+.light .titleRow {
+  color: #10131A;
+}
+
+.crimsonText {
+  color: #FF2638;
+}
+
+.light .crimsonText {
+  color: #D91628;
+}
+
+.tagline {
+  margin-top: 3px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.dark .tagline {
+  color: #9BA3B4;
+}
+
+.light .tagline {
+  color: #4B5366;
+}
+
+@media (max-width: 390px) {
+  .logoRoot {
+    gap: 7px;
+  }
+  .sm .shieldMark {
+    width: 28px;
+    height: 28px;
+  }
+  .sm .titleRow {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+}

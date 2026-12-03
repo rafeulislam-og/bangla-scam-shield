@@ -1,0 +1,40 @@
+.wrapper {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.beamGroup {
+  animation: radarSweep 3.8s ease-in-out infinite;
+}
+
+.ringPulse {
+  animation: ringBreath 4.2s ease-in-out infinite;
+  transform-origin: 180px 160px;
+}
+
+@keyframes radarSweep {
+  0%, 100% {
+    transform: translateY(-30px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(28px);
+    opacity: 1;
+  }
+}
+
+@keyframes ringBreath {
+  0%, 100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-12-02T17:13:39.469742+00:00",
+  "random_seed": 42,
+  "raw_counts": {
+    "bttc": 10283,
+    "bengali_smishing": 7005,
+    "uci_sms": 5574
+  },
+  "dropped_unmapped_labels": 0,
+  "duplicates_removed": 646,
+  "uci_train_rows_capped_out": 2394,
+  "total_processed_records": 19820,
+  "split_counts": {
+    "train": 13149,
+    "validation": 2984,
+    "test": 3687
+  },
+  "class_distribution": {
+    "SAFE": 8669,
+    "PROMOTIONAL": 5366,
+    "SUSPICIOUS": 5785
+  },
+  "class_distribution_by_split": {
+    "train": {
+      "SAFE": 5435,
+      "PROMOTIONAL": 3755,
+      "SUSPICIOUS": 3959
+    },
+    "validation": {
+      "SAFE": 1491,
+      "PROMOTIONAL": 720,
+      "SUSPICIOUS": 773
+    },
+    "test": {
+      "SAFE": 1743,
+      "PROMOTIONAL": 891,
+      "SUSPICIOUS": 1053
+    }
+  },
+  "source_counts_used": {
+    "bengali_smishing": 6983,
+    "bttc": 10096,
+    "uci_sms": 2741
+  },
+  "source_counts_by_split": {
+    "train": {
+      "bengali_smishing": 4882,
+      "bttc": 7067,
+      "uci_sms": 1200
+    },
+    "validation": {
+      "bengali_smishing": 700,
+      "bttc": 1514,
+      "uci_sms": 770
+    },
+    "test": {
+      "bengali_smishing": 1401,
+      "bttc": 1515,
+      "uci_sms": 771
+    }
+  },
+  "language_distribution_estimated": {
+    "Bangla": 8108,
+    "Banglish": 1160,
+    "English": 4665,
+    "Mixed": 5887
+  },
+  "language_distribution_by_split": {
+    "train": {
+      "Mixed": 4101,
+      "Banglish": 811,
+      "Bangla": 5679,
+      "English": 2558
+    },
+    "validation": {
+      "Mixed": 779,
+      "English": 970,
+      "Banglish": 113,
+      "Bangla": 1122
+    },
+    "test": {
+      "Bangla": 1307,
+      "Banglish": 236,
+      "English": 1137,
+      "Mixed": 1007
+    }
+  },
+  "leakage_check": {
+    "train_test_overlap": 0,
+    "train_val_overlap": 0,
+    "val_test_overlap": 0,
+    "passed": true
+  },
+  "dataset_specs": {
+    "bttc": {
+      "name": "BTTC — Bangla Tri-class Text Corpus",
+      "url": "https://data.mendeley.com/datasets/5wrm959d6f/1",
+      "license": "CC BY 4.0",
+      "mendeley_id": "5wrm959d6f",
+      "version": 1,
+      "notes": "10,283 unique labelled Bangla SMS and public Telegram messages across HAM, PROMO, and SPAM (Tahmid et al., Green University of Bangladesh, 2026; DOI: 10.17632/5wrm959d6f.1). Includes 996 manually labelled records (3 annotators, Fleiss' Kappa 0.64) and 9,287 pseudo-labelled records subsequently reviewed and corrected by 3 annotators (4.09% fixed)."
+    },
+    "bengali_smishing": {
+      "name": "Bengali SMS Smishing Dataset",
+      "url": "https://huggingface.co/datasets/shariul-islam/bengali-sms-smishing-dataset",
+      "license": "MIT",
+      "hf_repo": "shariul-islam/bengali-sms-smishing-dataset",
+      "notes": "7,005 Bengali, English, Banglish, and code-mixed SMS messages across normal, promo, and smish classes with official train/validation/test partitions."
+    },
+    "uci_sms": {
+      "name": "UCI SMS Spam Collection",
+      "url": "https://archive.ics.uci.edu/dataset/228/sms",
+      "download_url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+      "license": "CC BY 4.0",
+      "notes": "5,574 English SMS messages (HAM and SPAM). Used as a supplementary English benchmark and capped during training so English data never dominates Bangla/Banglish learning."
+    }
+  }
+}

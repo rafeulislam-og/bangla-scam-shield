@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" fill="none">
+  <defs>
+    <linearGradient id="darkShieldFill" x1="8" y1="6" x2="60" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B2231"/>
+      <stop offset="100%" stop-color="#08090D"/>
+    </linearGradient>
+    <linearGradient id="darkStroke" x1="34" y1="6" x2="34" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F6FA"/>
+      <stop offset="52%" stop-color="#FF2638"/>
+      <stop offset="100%" stop-color="#A80018"/>
+    </linearGradient>
+    <linearGradient id="darkScan" x1="12" y1="34" x2="56" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF2638" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FF2638" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FF2638" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="72" rx="12" fill="#08090D"/>
+  <g transform="translate(8, 2)">
+    <path d="M32 4L56 13V31C56 46.5 45.4 57.3 32 63C18.6 57.3 8 46.5 8 31V13L32 4Z" fill="url(#darkShieldFill)" stroke="url(#darkStroke)" stroke-width="2.3"/>
+    <path d="M20.5 22H43.5C44.9 22 46 23.1 46 24.5V35.8C46 37.2 44.9 38.3 43.5 38.3H29.4L23 44V38.3H20.5C19.1 38.3 18 37.2 18 35.8V24.5C18 23.1 19.1 22 20.5 22Z" fill="#0D1119" stroke="#F5F6FA" stroke-width="1.9" stroke-linejoin="round"/>
+    <rect x="23.5" y="26.8" width="10.5" height="2.2" rx="1.1" fill="#F5F6FA"/>
+    <rect x="23.5" y="32" width="16.5" height="2.2" rx="1.1" fill="#9BA3B4"/>
+    <rect x="12" y="29.4" width="40" height="2.2" rx="1.1" fill="url(#darkScan)"/>
+    <path d="M32 13.5L35 16.5L32 19.5L29 16.5L32 13.5Z" fill="#FF2638"/>
+  </g>
+  <text x="80" y="34" fill="#F5F6FA" font-family="Inter, Segoe UI, sans-serif" font-size="19" font-weight="800" letter-spacing="1.6">BANGLA SCAM <tspan fill="#FF2638">SHIELD</tspan></text>
+  <text x="81" y="52" fill="#9BA3B4" font-family="Inter, Segoe UI, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2.4">SPOT THE TRAP. BEFORE YOU TAP.</text>
+</svg>

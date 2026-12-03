@@ -1,0 +1,22 @@
+.legendGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.legendCard {
+  padding: 18px 20px;
+}
+
+.legendCard p {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 820px) {
+  .legendGrid {
+    grid-template-columns: 1fr;
+  }
+}

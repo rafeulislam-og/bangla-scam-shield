@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="shieldBg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19202E"/>
+      <stop offset="100%" stop-color="#08090D"/>
+    </linearGradient>
+    <linearGradient id="crimsonBeam" x1="14" y1="30" x2="50" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF2638" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FF2638" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FF2638" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shieldEdge" x1="32" y1="4" x2="32" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F6FA" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#FF2638" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#A80018"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer geometric shield -->
+  <path d="M32 4L55 12.5V29.5C55 44.2 44.8 54.4 32 60C19.2 54.4 9 44.2 9 29.5V12.5L32 4Z" fill="url(#shieldBg)" stroke="url(#shieldEdge)" stroke-width="2.4" stroke-linejoin="miter"/>
+  <!-- Inner angular bevel -->
+  <path d="M32 9.5L49.5 16V29.2C49.5 40.8 41.5 49.1 32 53.8C22.5 49.1 14.5 40.8 14.5 29.2V16L32 9.5Z" stroke="#263044" stroke-width="1"/>
+  <!-- Integrated message/speech bubble -->
+  <path d="M21 21.5H43C44.4 21.5 45.5 22.6 45.5 24V34.5C45.5 35.9 44.4 37 43 37H29.5L23.2 42.4V37H21C19.6 37 18.5 35.9 18.5 34.5V24C18.5 22.6 19.6 21.5 21 21.5Z" fill="#0E121B" stroke="#F5F6FA" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Message signal bars -->
+  <rect x="24" y="26" width="10" height="2.2" rx="1.1" fill="#F5F6FA"/>
+  <rect x="24" y="31" width="15.5" height="2.2" rx="1.1" fill="#9BA3B4"/>
+  <!-- Crimson radar / scanning beam -->
+  <rect x="13" y="28.6" width="38" height="2.4" rx="1.2" fill="url(#crimsonBeam)"/>
+  <!-- Precision apex reticle dot -->
+  <path d="M32 13L35 16L32 19L29 16L32 13Z" fill="#FF2638"/>
+</svg>

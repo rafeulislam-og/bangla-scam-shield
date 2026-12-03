@@ -1,0 +1,470 @@
+{
+  "model_key": "logreg_word_char_tfidf",
+  "model_name": "Word + Char TF-IDF Logistic Regression",
+  "model_version": "1.0.0",
+  "architecture": "Word TF-IDF (1,2) + Char_wb TF-IDF (2,5) + Class-Weighted Logistic Regression (Sigmoid Calibrated)",
+  "feature_engineering": "Word n-grams (1,2) + Character n-grams (2,5), Bengali-aware tokenization",
+  "calibration_method": "Platt Scaling (Sigmoid Calibration via 5-fold CV)",
+  "trained_at": "2026-12-02T17:18:13.481894+00:00",
+  "random_seed": 42,
+  "classes": [
+    "SAFE",
+    "PROMOTIONAL",
+    "SUSPICIOUS"
+  ],
+  "avg_test_inference_ms": 1.789,
+  "artifact_file": "scam_shield_model.joblib",
+  "artifact_size_mb": 10.41,
+  "supported_languages": [
+    "Bangla",
+    "Banglish",
+    "English",
+    "Mixed (Code-Mixed)"
+  ],
+  "selection_criteria": "Selected strictly on the held-out validation split using a weighted composite of Macro F1 (45%), Suspicious Recall (30%), Suspicious Precision (20%), minus a 5% Suspicious False Positive Rate penalty. Test data was never used for training or selection.",
+  "dataset_summary": {
+    "generated_at": "2026-12-02T17:13:39.469742+00:00",
+    "random_seed": 42,
+    "raw_counts": {
+      "bttc": 10283,
+      "bengali_smishing": 7005,
+      "uci_sms": 5574
+    },
+    "dropped_unmapped_labels": 0,
+    "duplicates_removed": 646,
+    "uci_train_rows_capped_out": 2394,
+    "total_processed_records": 19820,
+    "split_counts": {
+      "train": 13149,
+      "validation": 2984,
+      "test": 3687
+    },
+    "class_distribution": {
+      "SAFE": 8669,
+      "PROMOTIONAL": 5366,
+      "SUSPICIOUS": 5785
+    },
+    "class_distribution_by_split": {
+      "train": {
+        "SAFE": 5435,
+        "PROMOTIONAL": 3755,
+        "SUSPICIOUS": 3959
+      },
+      "validation": {
+        "SAFE": 1491,
+        "PROMOTIONAL": 720,
+        "SUSPICIOUS": 773
+      },
+      "test": {
+        "SAFE": 1743,
+        "PROMOTIONAL": 891,
+        "SUSPICIOUS": 1053
+      }
+    },
+    "source_counts_used": {
+      "bengali_smishing": 6983,
+      "bttc": 10096,
+      "uci_sms": 2741
+    },
+    "source_counts_by_split": {
+      "train": {
+        "bengali_smishing": 4882,
+        "bttc": 7067,
+        "uci_sms": 1200
+      },
+      "validation": {
+        "bengali_smishing": 700,
+        "bttc": 1514,
+        "uci_sms": 770
+      },
+      "test": {
+        "bengali_smishing": 1401,
+        "bttc": 1515,
+        "uci_sms": 771
+      }
+    },
+    "language_distribution_estimated": {
+      "Bangla": 8108,
+      "Banglish": 1160,
+      "English": 4665,
+      "Mixed": 5887
+    },
+    "language_distribution_by_split": {
+      "train": {
+        "Mixed": 4101,
+        "Banglish": 811,
+        "Bangla": 5679,
+        "English": 2558
+      },
+      "validation": {
+        "Mixed": 779,
+        "English": 970,
+        "Banglish": 113,
+        "Bangla": 1122
+      },
+      "test": {
+        "Bangla": 1307,
+        "Banglish": 236,
+        "English": 1137,
+        "Mixed": 1007
+      }
+    },
+    "leakage_check": {
+      "train_test_overlap": 0,
+      "train_val_overlap": 0,
+      "val_test_overlap": 0,
+      "passed": true
+    },
+    "dataset_specs": {
+      "bttc": {
+        "name": "BTTC — Bangla Tri-class Text Corpus",
+        "url": "https://data.mendeley.com/datasets/5wrm959d6f/1",
+        "license": "CC BY 4.0",
+        "mendeley_id": "5wrm959d6f",
+        "version": 1,
+        "notes": "10,283 unique labelled Bangla SMS and public Telegram messages across HAM, PROMO, and SPAM (Tahmid et al., Green University of Bangladesh, 2026; DOI: 10.17632/5wrm959d6f.1). Includes 996 manually labelled records (3 annotators, Fleiss' Kappa 0.64) and 9,287 pseudo-labelled records subsequently reviewed and corrected by 3 annotators (4.09% fixed)."
+      },
+      "bengali_smishing": {
+        "name": "Bengali SMS Smishing Dataset",
+        "url": "https://huggingface.co/datasets/shariul-islam/bengali-sms-smishing-dataset",
+        "license": "MIT",
+        "hf_repo": "shariul-islam/bengali-sms-smishing-dataset",
+        "notes": "7,005 Bengali, English, Banglish, and code-mixed SMS messages across normal, promo, and smish classes with official train/validation/test partitions."
+      },
+      "uci_sms": {
+        "name": "UCI SMS Spam Collection",
+        "url": "https://archive.ics.uci.edu/dataset/228/sms",
+        "download_url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+        "license": "CC BY 4.0",
+        "notes": "5,574 English SMS messages (HAM and SPAM). Used as a supplementary English benchmark and capped during training so English data never dominates Bangla/Banglish learning."
+      }
+    }
+  },
+  "validation_comparisons": {
+    "multinomial_nb_baseline": {
+      "model_key": "multinomial_nb_baseline",
+      "display_name": "Multinomial Naive Bayes (Baseline)",
+      "architecture": "Word TF-IDF (1,2) + Calibrated Multinomial Naive Bayes",
+      "features": "Word n-grams (1,2), Bengali-aware tokenization",
+      "train_seconds": 5.95,
+      "selection_score": 0.875255,
+      "validation_metrics": {
+        "accuracy": 0.939,
+        "macro_precision": 0.936,
+        "macro_recall": 0.9323,
+        "macro_f1": 0.9341,
+        "weighted_f1": 0.9389,
+        "per_class": {
+          "SAFE": {
+            "precision": 0.9477,
+            "recall": 0.9604,
+            "f1": 0.954,
+            "support": 1491
+          },
+          "PROMOTIONAL": {
+            "precision": 0.9321,
+            "recall": 0.9347,
+            "f1": 0.9334,
+            "support": 720
+          },
+          "SUSPICIOUS": {
+            "precision": 0.9281,
+            "recall": 0.9017,
+            "f1": 0.9147,
+            "support": 773
+          }
+        },
+        "suspicious_precision": 0.9281,
+        "suspicious_recall": 0.9017,
+        "suspicious_f1": 0.9147,
+        "suspicious_false_positive_rate": 0.0244,
+        "suspicious_false_negative_rate": 0.0983,
+        "suspicious_counts": {
+          "true_positives": 697,
+          "false_positives": 54,
+          "false_negatives": 76,
+          "true_negatives": 2157
+        },
+        "multiclass_brier_score": 0.0981,
+        "log_loss": 0.2101,
+        "confusion_matrix": {
+          "labels": [
+            "SAFE",
+            "PROMOTIONAL",
+            "SUSPICIOUS"
+          ],
+          "matrix": [
+            [
+              1432,
+              24,
+              35
+            ],
+            [
+              28,
+              673,
+              19
+            ],
+            [
+              51,
+              25,
+              697
+            ]
+          ]
+        }
+      }
+    },
+    "logreg_word_char_tfidf": {
+      "model_key": "logreg_word_char_tfidf",
+      "display_name": "Word + Char TF-IDF Logistic Regression",
+      "architecture": "Word TF-IDF (1,2) + Char_wb TF-IDF (2,5) + Class-Weighted Logistic Regression (Sigmoid Calibrated)",
+      "features": "Word n-grams (1,2) + Character n-grams (2,5), Bengali-aware tokenization",
+      "train_seconds": 57.02,
+      "selection_score": 0.89769,
+      "validation_metrics": {
+        "accuracy": 0.9568,
+        "macro_precision": 0.9526,
+        "macro_recall": 0.9519,
+        "macro_f1": 0.9522,
+        "weighted_f1": 0.9567,
+        "per_class": {
+          "SAFE": {
+            "precision": 0.9692,
+            "recall": 0.9718,
+            "f1": 0.9705,
+            "support": 1491
+          },
+          "PROMOTIONAL": {
+            "precision": 0.9445,
+            "recall": 0.9458,
+            "f1": 0.9452,
+            "support": 720
+          },
+          "SUSPICIOUS": {
+            "precision": 0.944,
+            "recall": 0.9379,
+            "f1": 0.9409,
+            "support": 773
+          }
+        },
+        "suspicious_precision": 0.944,
+        "suspicious_recall": 0.9379,
+        "suspicious_f1": 0.9409,
+        "suspicious_false_positive_rate": 0.0194,
+        "suspicious_false_negative_rate": 0.0621,
+        "suspicious_counts": {
+          "true_positives": 725,
+          "false_positives": 43,
+          "false_negatives": 48,
+          "true_negatives": 2168
+        },
+        "multiclass_brier_score": 0.0731,
+        "log_loss": 0.1517,
+        "confusion_matrix": {
+          "labels": [
+            "SAFE",
+            "PROMOTIONAL",
+            "SUSPICIOUS"
+          ],
+          "matrix": [
+            [
+              1449,
+              17,
+              25
+            ],
+            [
+              21,
+              681,
+              18
+            ],
+            [
+              25,
+              23,
+              725
+            ]
+          ]
+        }
+      }
+    },
+    "linear_svm_calibrated": {
+      "model_key": "linear_svm_calibrated",
+      "display_name": "Word + Char TF-IDF Calibrated Linear SVM",
+      "architecture": "Word TF-IDF (1,2) + Char_wb TF-IDF (2,5) + Class-Weighted LinearSVC (CalibratedClassifierCV Sigmoid)",
+      "features": "Word n-grams (1,2) + Character n-grams (2,5), Bengali-aware tokenization",
+      "train_seconds": 33.69,
+      "selection_score": 0.89625,
+      "validation_metrics": {
+        "accuracy": 0.9564,
+        "macro_precision": 0.9521,
+        "macro_recall": 0.9521,
+        "macro_f1": 0.952,
+        "weighted_f1": 0.9564,
+        "per_class": {
+          "SAFE": {
+            "precision": 0.9692,
+            "recall": 0.9705,
+            "f1": 0.9698,
+            "support": 1491
+          },
+          "PROMOTIONAL": {
+            "precision": 0.9386,
+            "recall": 0.9556,
+            "f1": 0.947,
+            "support": 720
+          },
+          "SUSPICIOUS": {
+            "precision": 0.9485,
+            "recall": 0.9301,
+            "f1": 0.9393,
+            "support": 773
+          }
+        },
+        "suspicious_precision": 0.9485,
+        "suspicious_recall": 0.9301,
+        "suspicious_f1": 0.9393,
+        "suspicious_false_positive_rate": 0.0176,
+        "suspicious_false_negative_rate": 0.0699,
+        "suspicious_counts": {
+          "true_positives": 719,
+          "false_positives": 39,
+          "false_negatives": 54,
+          "true_negatives": 2172
+        },
+        "multiclass_brier_score": 0.067,
+        "log_loss": 0.1401,
+        "confusion_matrix": {
+          "labels": [
+            "SAFE",
+            "PROMOTIONAL",
+            "SUSPICIOUS"
+          ],
+          "matrix": [
+            [
+              1447,
+              20,
+              24
+            ],
+            [
+              17,
+              688,
+              15
+            ],
+            [
+              29,
+              25,
+              719
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.9544,
+    "macro_precision": 0.9541,
+    "macro_recall": 0.9484,
+    "macro_f1": 0.9511,
+    "weighted_f1": 0.9543,
+    "per_class": {
+      "SAFE": {
+        "precision": 0.9561,
+        "recall": 0.9753,
+        "f1": 0.9656,
+        "support": 1743
+      },
+      "PROMOTIONAL": {
+        "precision": 0.9559,
+        "recall": 0.9248,
+        "f1": 0.9401,
+        "support": 891
+      },
+      "SUSPICIOUS": {
+        "precision": 0.9503,
+        "recall": 0.9449,
+        "f1": 0.9476,
+        "support": 1053
+      }
+    },
+    "suspicious_precision": 0.9503,
+    "suspicious_recall": 0.9449,
+    "suspicious_f1": 0.9476,
+    "suspicious_false_positive_rate": 0.0197,
+    "suspicious_false_negative_rate": 0.0551,
+    "suspicious_counts": {
+      "true_positives": 995,
+      "false_positives": 52,
+      "false_negatives": 58,
+      "true_negatives": 2582
+    },
+    "multiclass_brier_score": 0.0721,
+    "log_loss": 0.152,
+    "confusion_matrix": {
+      "labels": [
+        "SAFE",
+        "PROMOTIONAL",
+        "SUSPICIOUS"
+      ],
+      "matrix": [
+        [
+          1700,
+          20,
+          23
+        ],
+        [
+          38,
+          824,
+          29
+        ],
+        [
+          40,
+          18,
+          995
+        ]
+      ]
+    }
+  },
+  "per_source_test_metrics": {
+    "bengali_smishing": {
+      "samples": 1401,
+      "accuracy": 0.9714,
+      "macro_f1": 0.9689,
+      "suspicious_recall": 0.9911,
+      "suspicious_precision": 0.9686
+    },
+    "bttc": {
+      "samples": 1515,
+      "accuracy": 0.9287,
+      "macro_f1": 0.9274,
+      "suspicious_recall": 0.9093,
+      "suspicious_precision": 0.9209
+    },
+    "uci_sms": {
+      "samples": 771,
+      "accuracy": 0.9741,
+      "macro_f1": 0.9362,
+      "suspicious_recall": 0.8211,
+      "suspicious_precision": 0.963
+    }
+  },
+  "per_language_test_metrics": {
+    "Bangla": {
+      "samples": 1307,
+      "accuracy": 0.9204,
+      "macro_f1": 0.9175
+    },
+    "Banglish": {
+      "samples": 236,
+      "accuracy": 0.9873,
+      "macro_f1": 0.9881
+    },
+    "English": {
+      "samples": 1137,
+      "accuracy": 0.9736,
+      "macro_f1": 0.958
+    },
+    "Mixed": {
+      "samples": 1007,
+      "accuracy": 0.9692,
+      "macro_f1": 0.961
+    }
+  }
+}
