@@ -7,7 +7,7 @@ import type {
   ModelMetadata,
 } from '../types/api';
 
-const API_BASE = '';
+const API_BASE = 'https://bangla-scam-shield-api.onrender.com';
 
 async function handleResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
